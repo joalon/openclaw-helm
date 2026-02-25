@@ -64,3 +64,38 @@ serviceAccount:
 
 podAnnotations:
   prometheus.io/scrape: "true"
+
+# Test extraEnv
+extraEnv:
+  - name: NODE_OPTIONS
+    value: "--max-old-space-size=4096"
+
+# Test extraEnvFrom
+extraEnvFrom:
+  - secretRef:
+      name: my-extra-secret
+
+# Test extraVolumes
+extraVolumes:
+  - name: npm-deps
+    emptyDir: {}
+
+# Test extraVolumeMounts
+extraVolumeMounts:
+  - name: npm-deps
+    mountPath: /app/extensions/matrix/node_modules
+
+# Test extraInitContainers
+extraInitContainers:
+  - name: install-matrix-deps
+    image: node:20-alpine
+    command:
+      - /bin/sh
+      - -c
+      - |
+        cd /work
+        npm install --omit=dev
+        cp -r node_modules/. /dest/
+    volumeMounts:
+      - name: npm-deps
+        mountPath: /dest

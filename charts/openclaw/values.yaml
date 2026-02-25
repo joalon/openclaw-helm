@@ -223,6 +223,42 @@ revisionHistoryLimit: 5
 #           scheme: https
 extraManifests: []
 
+# -- Extra environment variables for the main OpenClaw container
+# Example:
+#   extraEnv:
+#     - name: NODE_OPTIONS
+#       value: "--max-old-space-size=4096"
+extraEnv: []
+
+# -- Extra envFrom sources for the main OpenClaw container
+# Example:
+#   extraEnvFrom:
+#     - secretRef:
+#         name: my-extra-secret
+extraEnvFrom: []
+
+# -- Extra volumes to add to the pod
+# Example:
+#   extraVolumes:
+#     - name: npm-deps
+#       emptyDir: {}
+extraVolumes: []
+
+# -- Extra volume mounts for the main OpenClaw container
+# Example:
+#   extraVolumeMounts:
+#     - name: npm-deps
+#       mountPath: /app/extensions/matrix/node_modules
+extraVolumeMounts: []
+
+# -- Extra init containers to add to the pod
+# Example:
+#   extraInitContainers:
+#     - name: install-matrix-deps
+#       image: node:20-alpine
+#       command: ["/bin/sh", "-c", "npm install && cp -r node_modules/. /dest/"]
+extraInitContainers: []
+
 # Probes configuration
 probes:
   # Liveness probe
